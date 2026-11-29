@@ -57,7 +57,8 @@ Log-urile Log4j2 ajung în `logs/test_execution.log`.
 1. Settings → Secrets and variables → Actions → **New repository secret**:
    `HAPIFY_USER` și `HAPIFY_PASS`.
 2. Fă un push pe `main` (sau Actions → *hapifyMe API Automation* → **Run workflow**).
-3. La final, descarcă artefactele `test-results` (surefire) și `allure-report`.
+3. La final, descarcă artefactele `test-results` (surefire) și `allure-report`
+   (raportul Allure este un singur `index.html` – îl deschizi direct în browser).
 
 > Fără secrete, `HealthCheckTest` și testul cu parolă greșită trec, iar `testLogin` pică –
 > exact scenariul „Login 401 doar în CI” din FAQ.
