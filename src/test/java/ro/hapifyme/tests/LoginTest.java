@@ -27,8 +27,9 @@ public class LoginTest extends BaseTest {
         // Credentialele vin din variabile de mediu - nu le scriem niciodata in cod!
         String username = System.getenv("HAPIFY_USER");
         String password = System.getenv("HAPIFY_PASS");
-        Assert.assertNotNull(username, "Lipseste variabila de mediu HAPIFY_USER!");
-        Assert.assertNotNull(password, "Lipseste variabila de mediu HAPIFY_PASS!");
+        // In GitHub Actions, un secret lipsa devine string gol (nu null) - verificam ambele cazuri
+        Assert.assertTrue(username != null && !username.isBlank(), "Lipseste variabila de mediu HAPIFY_USER!");
+        Assert.assertTrue(password != null && !password.isBlank(), "Lipseste variabila de mediu HAPIFY_PASS!");
 
         String payload = String.format("{\"log_email\": \"%s\", \"log_password\": \"%s\"}", username, password);
         logger.info("Login pentru user: " + username); // Parola NU se logheaza!
