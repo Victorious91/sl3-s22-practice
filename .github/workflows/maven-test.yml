@@ -40,13 +40,16 @@ jobs:
           name: test-results
           path: target/surefire-reports/
 
-      # 5. Generam raportul Allure (Capitolul 2.5)
+      # 5. Generam raportul Allure (Capitolul 2.5) cu Allure CLI - fara Docker
+      #    --single-file: un singur index.html, se deschide direct din artefact
       - name: Generate Allure Report
-        uses: simple-elf/allure-report-action@v1.15
         if: always()
-        with:
-          allure_results: target/allure-results
-          allure_report: allure-report
+        env:
+          ALLURE_VERSION: "2.46.2"
+        run: |
+          wget -q -O allure.zip "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.zip"
+          unzip -q allure.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/allure-${ALLURE_VERSION}/bin/allure" generate target/allure-results -o allure-report --clean --single-file
 
       # 6. Salvam raportul Allure ca artefact
       - name: Upload Allure Report
